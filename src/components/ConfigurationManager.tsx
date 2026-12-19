@@ -1,5 +1,5 @@
 /*****************************************************************************
- * Copyright 2025 Christian W. Damus
+ * Copyright 2025, 2026 Christian W. Damus
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files
  * (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,
@@ -42,7 +42,7 @@ const SAVED_CONFIGURATIONS_KEY = 'ca.damus.backsplash:saved_configurations';
 const configurationStoreSchema = z.array(
   z
     .object({
-      id: z.string().uuid().default(uuid),
+      id: z.guid().default(uuid),
       name: z.string().nonempty().trim(),
       state: tileParametersSchema,
     })

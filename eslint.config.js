@@ -8,6 +8,20 @@ import tseslint from 'typescript-eslint';
 import licenseHeader from 'eslint-plugin-license-header';
 import jsxa11y from 'eslint-plugin-jsx-a11y';
 
+const headerRule = licenseHeader.rules.header;
+const headerWithCopyrightYears = {
+  ...headerRule,
+  create(context) {
+    const { sourceCode } = context;
+    const [firstStatement] = sourceCode.ast.body;
+    const comments = firstStatement ? sourceCode.getCommentsBefore(firstStatement) : sourceCode.getAllComments();
+    const comment = comments.find((token) => token.type !== 'Shebang');
+    const years = comment?.value.match(/Copyright (\d{4}(?:, \d{4})*)\b/)?.[1] ?? new Date().getFullYear();
+    const header = context.options[0].map((line) => line.replace('{years}', years));
+    return headerRule.create(Object.create(context, { options: { value: [header] } }));
+  },
+};
+
 export default tseslint.config(
   { ignores: ['dist'] },
   {
@@ -26,7 +40,7 @@ export default tseslint.config(
       'react-hooks': reactHooks,
       'react-refresh': reactRefresh,
       'react-x': reactX,
-      'license-header': licenseHeader,
+      'license-header': { rules: { header: headerWithCopyrightYears } },
     },
     rules: {
       ...reactDom.configs.recommended.rules,
@@ -44,7 +58,7 @@ export default tseslint.config(
         'error',
         [
           '/*****************************************************************************',
-          ' * Copyright ' + new Date().getFullYear() + ' Christian W. Damus',
+          ' * Copyright {years} Christian W. Damus',
           ' *',
           ' * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files',
           ' * (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,',

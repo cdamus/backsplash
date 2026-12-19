@@ -59,7 +59,7 @@ export const defaultColourPalette = {
 export const colourPaletteSchema = z
   .object({
     grout: hexcolourSchema.default(defaultColourPalette.grout),
-    colourModel: colourModelSchema.default(defaultColourPalette.colourModel),
+    colourModel: colourModelSchema.prefault(defaultColourPalette.colourModel),
   })
   .readonly();
 export type ColourPalette = z.infer<typeof colourPaletteSchema>;

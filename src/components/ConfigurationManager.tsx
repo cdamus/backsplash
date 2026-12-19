@@ -42,7 +42,7 @@ const SAVED_CONFIGURATIONS_KEY = 'ca.damus.backsplash:saved_configurations';
 const configurationStoreSchema = z.array(
   z
     .object({
-      id: z.string().uuid().default(uuid),
+      id: z.guid().default(uuid),
       name: z.string().nonempty().trim(),
       state: tileParametersSchema,
     })
